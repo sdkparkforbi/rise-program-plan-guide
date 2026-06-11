@@ -44,6 +44,11 @@
   .btn.primary{background:var(--navy);color:#fff}.btn.primary:hover{background:var(--navy2)}
   .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
   .savenote{flex:1 1 100%;font-size:12px;color:var(--muted);margin:0}
+  .savestatus{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap}
+  .savestatus.idle{background:var(--soft);color:var(--muted)}
+  .savestatus.saving{background:#fff3cd;color:#8a6d10}
+  .savestatus.saved{background:#e3f4e8;color:#1f7a3d}
+  .savestatus.local{background:var(--soft);color:var(--navy)}
   .sec-title{display:flex;align-items:center;gap:10px;margin:38px 0 14px;font-size:15px;color:var(--navy);font-weight:700;letter-spacing:.02em}
   .sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
   .q{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden;box-shadow:0 1px 2px rgba(20,30,60,.04)}
@@ -91,7 +96,7 @@
   <section class="intro">
     <h2>이렇게 사용하세요</h2>
     <p>① 각 문제의 입력칸에 <b>내 과제(프로그램)에 맞는 답안</b>을 직접 작성합니다. 막히면 <b>「예시정답 보기」</b>를 참고하세요.</p>
-    <p>② 작성 내용은 이 브라우저에 <b>자동 임시저장</b>되며, <b>「엑셀(스프레드시트)로 저장」</b>을 누르면 <code>.xlsx</code> 파일로 내려받습니다.</p>
+    <p>② 입력하는 <b>즉시 자동 저장</b>됩니다(설정 시 구글 스프레드시트로 실시간 저장). 필요하면 <b>「엑셀로 내려받기」</b>로 파일로도 받을 수 있습니다.</p>
     <div class="note">📌 아래 예시정답은 <b>연구용역·기술개발</b> 성격의 과제(예: <i>「생성형 AI 기반 중소기업 R&amp;D 지원 서비스 기술개발」</i>)를 기준으로 작성되었습니다. 교육·포럼 등 다른 성격의 프로그램이면 각 항목의 취지에 맞게 바꿔 적으면 됩니다.</div>
     <div class="map">
       <span>① 단위과제</span><span>② 과제명</span><span>③ 목적</span><span>④ 수요·적용 대상</span>
@@ -105,9 +110,10 @@
       <input class="meta-in meta" id="m-prog" placeholder="예) 생성형 AI 기반 중소기업 R&D 지원 서비스 기술개발"></div>
     <div class="meta"><label for="m-author">작성자(부서/성명)</label>
       <input class="meta-in meta" id="m-author" placeholder="예) 기술개발팀 / 홍길동"></div>
-    <button class="btn primary" onclick="saveXlsx()">⬇ 엑셀(스프레드시트)로 저장</button>
+    <span id="savestatus" class="savestatus idle">●  대기</span>
+    <button class="btn ghost" onclick="saveXlsx()">⬇ 엑셀로 내려받기</button>
     <button class="btn ghost" onclick="resetAll()">초기화</button>
-    <p class="savenote">※ 작성 내용은 이 기기 브라우저에 자동 저장됩니다(다른 사람과 공유되지 않음). 제출은 저장한 엑셀 파일을 담당자 이메일로 보내면 됩니다.</p>
+    <p class="savenote" id="savenote">※ 입력하는 즉시 자동 저장됩니다.</p>
   </div>
 
   <div class="sec-title">Ⅰ. 과제 개요</div>
@@ -264,36 +270,63 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  var KEY = 'rise_plan_v1';
+  // ▼▼▼ 구글시트 실시간 저장 — 아래 GAS_URL에 Apps Script 웹앱 URL을 넣으면 켜집니다 ▼▼▼
+  var GAS_URL = '';   // 예: 'https://script.google.com/macros/s/AKfycb..../exec'
+  // ▲▲▲ (비워두면 이 기기 브라우저에만 자동저장)                                  ▲▲▲
+
+  var KEY='rise_plan_v1', SIDKEY='rise_sid';
   function fields(){ return document.querySelectorAll('textarea.ans, input.meta'); }
-  function save(){ var o={}; fields().forEach(function(e){o[e.id]=e.value}); localStorage.setItem(KEY, JSON.stringify(o)); }
+  function sid(){ var s=localStorage.getItem(SIDKEY); if(!s){ s='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,8); localStorage.setItem(SIDKEY,s);} return s; }
+  function collect(){
+    var d={ sid:sid(),
+      prog:(document.getElementById('m-prog').value||'').trim(),
+      author:(document.getElementById('m-author').value||'').trim() };
+    document.querySelectorAll('textarea.ans').forEach(function(t){ d['a'+t.dataset.no]=t.value; });
+    return d;
+  }
+  function saveLocal(){ var o={}; fields().forEach(function(e){o[e.id]=e.value}); localStorage.setItem(KEY, JSON.stringify(o)); }
   function load(){ try{ var o=JSON.parse(localStorage.getItem(KEY)||'{}'); for(var k in o){ var e=document.getElementById(k); if(e) e.value=o[k]; } }catch(e){} }
   function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(function(){t.classList.remove('show')},1900); }
-  document.addEventListener('input', function(e){ if(e.target.matches('textarea.ans, input.meta')) save(); });
-  window.addEventListener('load', load);
+  function setStatus(cls,txt){ var s=document.getElementById('savestatus'); if(s){ s.className='savestatus '+cls; s.textContent=txt; } }
+  function timeStr(){ var n=new Date(); function p(x){return ('0'+x).slice(-2);} return p(n.getHours())+':'+p(n.getMinutes())+':'+p(n.getSeconds()); }
+
+  var postTimer=null;
+  function pushToSheet(){
+    if(!GAS_URL){ setStatus('local','● 이 기기에 저장됨'); return; }
+    setStatus('saving','저장 중…');
+    fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(collect())})
+      .then(function(){ setStatus('saved','✓ 스프레드시트 저장됨 '+timeStr()); })
+      .catch(function(){ setStatus('local','● 이 기기에 저장됨(시트 전송 실패)'); });
+  }
+  function onChange(){
+    saveLocal();
+    if(GAS_URL) setStatus('saving','저장 중…');
+    clearTimeout(postTimer);
+    postTimer=setTimeout(pushToSheet, 900);  // 입력 멈춘 뒤 0.9초 후 시트 저장
+  }
+  document.addEventListener('input', function(e){ if(e.target.matches('textarea.ans, input.meta')) onChange(); });
+  window.addEventListener('load', function(){
+    load();
+    if(GAS_URL){ setStatus('idle','● 자동저장 대기'); document.getElementById('savenote').textContent='※ 입력하는 즉시 구글 스프레드시트에 실시간 저장됩니다.'; }
+    else { setStatus('local','● 이 기기에 자동저장'); document.getElementById('savenote').textContent='※ 현재는 이 기기 브라우저에 자동저장됩니다(실시간 시트저장 미설정). 「엑셀로 내려받기」로 파일 제출도 가능합니다.'; }
+  });
+
   function resetAll(){
     if(!confirm('작성한 내용을 모두 지울까요? (되돌릴 수 없습니다)')) return;
-    localStorage.removeItem(KEY); fields().forEach(function(e){ e.value=''; }); toast('초기화되었습니다');
+    localStorage.removeItem(KEY); fields().forEach(function(e){ e.value=''; });
+    if(GAS_URL) pushToSheet();
+    toast('초기화되었습니다');
   }
   function saveXlsx(){
-    var prog = (document.getElementById('m-prog').value||'').trim();
-    var author = (document.getElementById('m-author').value||'').trim();
-    var aoa = [
-      ['프로그램 시행계획(안) 작성 내용'],
-      ['과제(프로그램)명', prog],
-      ['작성자(부서/성명)', author],
-      ['저장일시', new Date().toLocaleString('ko-KR')],
-      [],
-      ['번호','작성 항목','내용']
-    ];
-    document.querySelectorAll('textarea.ans').forEach(function(t){ aoa.push([Number(t.dataset.no), t.dataset.label, t.value]); });
-    var ws = XLSX.utils.aoa_to_sheet(aoa);
-    ws['!cols'] = [{wch:6},{wch:28},{wch:90}];
-    var wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, '시행계획');
-    var fname = (prog ? prog.replace(/[\\/:*?"<>|]/g,'_') : '시행계획') + '_작성.xlsx';
-    XLSX.writeFile(wb, fname);
-    toast('스프레드시트로 저장했습니다');
+    var prog=(document.getElementById('m-prog').value||'').trim();
+    var author=(document.getElementById('m-author').value||'').trim();
+    var aoa=[['프로그램 시행계획(안) 작성 내용'],['과제(프로그램)명',prog],['작성자(부서/성명)',author],
+      ['저장일시',new Date().toLocaleString('ko-KR')],[],['번호','작성 항목','내용']];
+    document.querySelectorAll('textarea.ans').forEach(function(t){ aoa.push([Number(t.dataset.no),t.dataset.label,t.value]); });
+    var ws=XLSX.utils.aoa_to_sheet(aoa); ws['!cols']=[{wch:6},{wch:28},{wch:90}];
+    var wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'시행계획');
+    var fname=(prog?prog.replace(/[\\/:*?"<>|]/g,'_'):'시행계획')+'_작성.xlsx';
+    XLSX.writeFile(wb,fname); toast('엑셀 파일로 내려받았습니다');
   }
 </script>
 </body>
