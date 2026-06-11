@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>프로그램 시행계획(안) 작성 가이드 — 주관식 문제 & 예시정답</title>
-<meta name="description" content="차의과학대 RISE 사업단 「프로그램 시행계획(안)」 서식을 항목별 주관식 문제와 예시정답으로 익히고, 직접 작성해 스프레드시트로 저장하는 작성 가이드.">
+<meta name="description" content="차의과학대 RISE 사업단 「프로그램 시행계획(안)」 서식을 항목별 주관식 문제와 예시정답으로 익히고, 직접 작성해 스프레드시트로 저장하는 작성 가이드. (연구용역·기술개발 예시)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="프로그램 시행계획(안) 작성 가이드">
-<meta property="og:description" content="항목별 주관식 문제 + 예시정답 + 직접 작성해 스프레드시트로 저장">
+<meta property="og:description" content="항목별 주관식 문제 + 예시정답(연구용역·기술개발) + 직접 작성해 스프레드시트로 저장">
 <meta property="og:image" content="https://sdkparkforbi.github.io/rise-program-plan-guide/thumbnail.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://sdkparkforbi.github.io/rise-program-plan-guide/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="프로그램 시행계획(안) 작성 가이드">
-<meta name="twitter:description" content="항목별 주관식 문제 + 예시정답 + 직접 작성해 스프레드시트로 저장">
+<meta name="twitter:description" content="항목별 주관식 문제 + 예시정답(연구용역·기술개발) + 직접 작성해 스프레드시트로 저장">
 <meta name="twitter:image" content="https://sdkparkforbi.github.io/rise-program-plan-guide/thumbnail.png">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
@@ -32,17 +32,16 @@
   .intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin:30px 0}
   .intro h2{margin:0 0 8px;font-size:18px;color:var(--navy)}
   .intro p{margin:6px 0;color:var(--muted);font-size:15px}
+  .intro .note{background:var(--soft);border-radius:8px;padding:10px 13px;font-size:13.5px;color:var(--navy);margin-top:12px}
   .map{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .map span{font-size:13px;background:var(--soft);color:var(--navy);border:1px solid var(--line);padding:5px 11px;border-radius:8px;font-weight:600}
-  /* 작성 도구막대 */
   .toolbar{position:sticky;top:0;z-index:20;background:rgba(246,247,249,.94);backdrop-filter:blur(6px);
     border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
   .toolbar .meta{flex:1 1 200px;display:flex;flex-direction:column;gap:3px}
   .toolbar label{font-size:11px;color:var(--muted);font-weight:700}
   .toolbar input.meta-in{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;font-family:inherit}
   .btn{border:0;border-radius:9px;padding:11px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
-  .btn.primary{background:var(--navy);color:#fff}
-  .btn.primary:hover{background:var(--navy2)}
+  .btn.primary{background:var(--navy);color:#fff}.btn.primary:hover{background:var(--navy2)}
   .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
   .savenote{flex:1 1 100%;font-size:12px;color:var(--muted);margin:0}
   .sec-title{display:flex;align-items:center;gap:10px;margin:38px 0 14px;font-size:15px;color:var(--navy);font-weight:700;letter-spacing:.02em}
@@ -53,8 +52,7 @@
   .q-body h3{margin:2px 0 6px;font-size:17px;color:var(--ink)}
   .q-body .hint{margin:0;color:var(--muted);font-size:14px}
   .ans-wrap{padding:0 22px 18px}
-  textarea.ans{width:100%;min-height:84px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;
-    font-size:15px;font-family:inherit;line-height:1.6;resize:vertical;background:#fff;color:var(--ink)}
+  textarea.ans{width:100%;min-height:84px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;font-family:inherit;line-height:1.6;resize:vertical;background:#fff;color:var(--ink)}
   textarea.ans:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(31,56,100,.1)}
   textarea.ans::placeholder{color:#aab2bf}
   details{border-top:1px dashed var(--line);background:#fbfcfe}
@@ -72,11 +70,9 @@
   table.bud tr.sum td{background:var(--soft);font-weight:700}
   .tips{background:#fff8e6;border:1px solid #ecd9a0;border-radius:14px;padding:20px 24px;margin:34px 0}
   .tips h2{margin:0 0 10px;font-size:17px;color:#8a6d10}
-  .tips ul{margin:0;padding-left:20px}
-  .tips li{margin:7px 0;font-size:14.5px;color:#5f4e15}
+  .tips ul{margin:0;padding-left:20px}.tips li{margin:7px 0;font-size:14.5px;color:#5f4e15}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:36px 20px 50px;border-top:1px solid var(--line);margin-top:40px}
-  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;
-    padding:12px 20px;border-radius:10px;font-size:14px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:50}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   @media(max-width:560px){header.hero h1{font-size:24px}.q-body h3{font-size:16px}}
 </style>
@@ -94,168 +90,175 @@
 <main class="wrap">
   <section class="intro">
     <h2>이렇게 사용하세요</h2>
-    <p>① 각 문제의 입력칸에 <b>내 프로그램에 맞는 답안</b>을 직접 작성합니다. 막히면 <b>「예시정답 보기」</b>를 참고하세요.</p>
-    <p>② 작성 내용은 이 브라우저에 <b>자동 임시저장</b>됩니다. 완료 후 <b>「엑셀(스프레드시트)로 저장」</b>을 누르면 <code>.xlsx</code> 파일로 내려받습니다.</p>
+    <p>① 각 문제의 입력칸에 <b>내 과제(프로그램)에 맞는 답안</b>을 직접 작성합니다. 막히면 <b>「예시정답 보기」</b>를 참고하세요.</p>
+    <p>② 작성 내용은 이 브라우저에 <b>자동 임시저장</b>되며, <b>「엑셀(스프레드시트)로 저장」</b>을 누르면 <code>.xlsx</code> 파일로 내려받습니다.</p>
+    <div class="note">📌 아래 예시정답은 <b>연구용역·기술개발</b> 성격의 과제(예: <i>「생성형 AI 기반 중소기업 R&amp;D 지원 서비스 기술개발」</i>)를 기준으로 작성되었습니다. 교육·포럼 등 다른 성격의 프로그램이면 각 항목의 취지에 맞게 바꿔 적으면 됩니다.</div>
     <div class="map">
-      <span>① 단위과제</span><span>② 프로그램명</span><span>③ 목적</span><span>④ 대상</span>
-      <span>⑤ 방식</span><span>⑥ 장소</span><span>⑦ 일시</span><span>⑧ 추진 배경</span>
-      <span>⑨ 운영 내용</span><span>⑩ 기대효과</span><span>⑪ 예산 집행</span><span>⑫ 첨부 자료</span>
+      <span>① 단위과제</span><span>② 과제명</span><span>③ 목적</span><span>④ 수요·적용 대상</span>
+      <span>⑤ 수행 방식</span><span>⑥ 수행 장소</span><span>⑦ 수행 기간</span><span>⑧ 추진 배경</span>
+      <span>⑨ 과업·연구 내용</span><span>⑩ 기대효과</span><span>⑪ 예산(연구개발비)</span><span>⑫ 첨부 자료</span>
     </div>
   </section>
 
   <div class="toolbar">
-    <div class="meta"><label for="m-prog">프로그램명</label>
-      <input class="meta-in meta" id="m-prog" placeholder="예) 학사조교 대상 AX 역량강화 교육"></div>
+    <div class="meta"><label for="m-prog">과제(프로그램)명</label>
+      <input class="meta-in meta" id="m-prog" placeholder="예) 생성형 AI 기반 중소기업 R&D 지원 서비스 기술개발"></div>
     <div class="meta"><label for="m-author">작성자(부서/성명)</label>
-      <input class="meta-in meta" id="m-author" placeholder="예) AI디지털혁신국 / 홍길동"></div>
+      <input class="meta-in meta" id="m-author" placeholder="예) 기술개발팀 / 홍길동"></div>
     <button class="btn primary" onclick="saveXlsx()">⬇ 엑셀(스프레드시트)로 저장</button>
     <button class="btn ghost" onclick="resetAll()">초기화</button>
     <p class="savenote">※ 작성 내용은 이 기기 브라우저에 자동 저장됩니다(다른 사람과 공유되지 않음). 제출은 저장한 엑셀 파일을 담당자 이메일로 보내면 됩니다.</p>
   </div>
 
-  <div class="sec-title">Ⅰ. 프로그램 개요</div>
+  <div class="sec-title">Ⅰ. 과제 개요</div>
 
   <article class="q">
     <div class="q-head"><div class="q-num">1</div><div class="q-body">
       <h3>단위과제와 과제명을 쓰시오.</h3>
-      <p class="hint">이 프로그램이 속한 단위과제(소관 국·과제번호)와 과제명을 적습니다.</p></div></div>
+      <p class="hint">이 과제가 속한 단위과제(소관 부서·과제번호)와 과제명을 적습니다.</p></div></div>
     <div class="ans-wrap"><textarea class="ans" data-no="1" data-label="단위과제/과제명" id="a1" placeholder="여기에 작성하세요"></textarea></div>
     <details><summary><span class="chev">▶</span> 예시정답 보기</summary>
-      <div class="answer"><span class="label">예시정답</span><div class="a-text">[AI디지털혁신국] 학사조교 대상 AX 역량강화 교육</div></div></details>
+      <div class="answer"><span class="label">예시정답</span><div class="a-text">[기술개발] 생성형 AI 기반 중소기업 R&D 지원 서비스 기술개발</div></div></details>
   </article>
 
   <article class="q">
     <div class="q-head"><div class="q-num">2</div><div class="q-body">
-      <h3>프로그램명을 한 줄로 쓰시오.</h3>
-      <p class="hint">대상·주제·목적이 드러나도록 구체적으로. (예: "○○ 대상 ○○ 역량강화 교육")</p></div></div>
-    <div class="ans-wrap"><textarea class="ans" data-no="2" data-label="프로그램명" id="a2" placeholder="여기에 작성하세요"></textarea></div>
+      <h3>과제명(프로그램명)을 한 줄로 쓰시오.</h3>
+      <p class="hint">개발 대상 기술·서비스와 목적이 드러나도록 구체적으로.</p></div></div>
+    <div class="ans-wrap"><textarea class="ans" data-no="2" data-label="과제명" id="a2" placeholder="여기에 작성하세요"></textarea></div>
     <details><summary><span class="chev">▶</span> 예시정답 보기</summary>
-      <div class="answer"><span class="label">예시정답</span><div class="a-text">학사조교 대상 생성형 AI(AX) 활용 역량강화 교육</div></div></details>
+      <div class="answer"><span class="label">예시정답</span><div class="a-text">생성형 AI 기반 중소기업 R&D 지원 서비스 구축 기술개발 연구</div></div></details>
   </article>
 
   <article class="q">
     <div class="q-head"><div class="q-num">3</div><div class="q-body">
-      <h3>이 프로그램의 목적을 서술하시오.</h3>
-      <p class="hint">"무엇을 위해 운영하는가"를 1~2문장으로. 명사형 종결('~함')로 마무리합니다.</p></div></div>
+      <h3>이 과제의 목적을 서술하시오.</h3>
+      <p class="hint">"어떤 기술·서비스를 무엇을 위해 개발하는가"를 1~2문장으로. 명사형 종결('~함')로 마무리합니다.</p></div></div>
     <div class="ans-wrap"><textarea class="ans" data-no="3" data-label="목적" id="a3" placeholder="여기에 작성하세요"></textarea></div>
     <details><summary><span class="chev">▶</span> 예시정답 보기</summary>
-      <div class="answer"><span class="label">예시정답</span><div class="a-text">학사조교의 생성형 AI 활용(AX) 역량을 강화하여 교육·행정 지원 업무의 디지털 전환을 촉진하고, 교내 AI 리터러시 확산의 거점 역할을 수행하도록 함</div></div></details>
+      <div class="answer"><span class="label">예시정답</span><div class="a-text">생성형 AI를 활용하여 중소기업의 R&D 기획·문서화·관리를 지원하는 서비스 핵심 기술을 개발하고, 실증을 통해 현장 적용 가능성과 효과성을 검증함</div></div></details>
   </article>
 
   <article class="q">
     <div class="q-head"><div class="q-num">4</div><div class="q-body">
-      <h3>교육(참여) 대상과 인원을 쓰시오.</h3>
-      <p class="hint">누구를 대상으로 몇 명인지. ※ 개인 실명은 계획서에 기재하지 않습니다.</p></div></div>
-    <div class="ans-wrap"><textarea class="ans" data-no="4" data-label="대상" id="a4" placeholder="여기에 작성하세요"></textarea></div>
+      <h3>수요·적용 대상을 쓰시오.</h3>
+      <p class="hint">개발 결과를 적용·활용할 대상(수요처·실증 참여기관 등). 교육형이면 '참여 대상·인원'으로 적습니다.</p></div></div>
+    <div class="ans-wrap"><textarea class="ans" data-no="4" data-label="수요·적용 대상" id="a4" placeholder="여기에 작성하세요"></textarea></div>
     <details><summary><span class="chev">▶</span> 예시정답 보기</summary>
-      <div class="answer"><span class="label">예시정답</span><div class="a-text">차의과학대학교 학사조교 20명</div></div></details>
+      <div class="answer"><span class="label">예시정답</span><div class="a-text">지역 중소기업의 R&D 기획·관리 부서(실증 참여기업 포함) 및 산학협력 수요기관</div></div></details>
   </article>
 
   <article class="q">
     <div class="q-head"><div class="q-num">5</div><div class="q-body">
-      <h3>운영 방식을 프로그램 성격에 맞게 쓰시오.</h3>
-      <p class="hint"><b>교육·강의형</b>이면 대면 / 비대면 / 혼합 중에서 선택합니다. <b>연구·프로젝트·포럼</b> 등 다른 유형이면 그 운영 형태에 맞게 기술합니다(획일적으로 대면/비대면/혼합으로 적지 않아도 됩니다).</p></div></div>
-    <div class="ans-wrap"><textarea class="ans" data-no="5" data-label="방식" id="a5" placeholder="여기에 작성하세요"></textarea></div>
+      <h3>수행 방식을 쓰시오.</h3>
+      <p class="hint"><b>연구·기술개발</b>이면 자체연구 / 공동연구 / 위탁연구 등 수행 형태를 적습니다. <b>교육·강의</b>형이면 대면 / 비대면 / 혼합 중에서 선택합니다.</p></div></div>
+    <div class="ans-wrap"><textarea class="ans" data-no="5" data-label="수행 방식" id="a5" placeholder="여기에 작성하세요"></textarea></div>
     <details><summary><span class="chev">▶</span> 예시정답 보기</summary>
-      <div class="answer"><span class="label">예시정답 — 유형별</span><div class="a-text">· 교육·강의형: 혼합(대면 + 비대면)
-· 연구·프로젝트형: 지도교수 지도하 개별·팀 단위 연구 수행(대면·비대면 병행)
-· 포럼·세미나형: 대면(조찬 포럼)</div></div></details>
+      <div class="answer"><span class="label">예시정답 — 유형별</span><div class="a-text">· 연구·기술개발형: 자체연구를 기본으로, 실증을 위해 협력기업과 공동연구 병행(일부 전문영역 위탁)
+· 교육·강의형: 혼합(대면 + 비대면)
+· 포럼·세미나형: 대면</div></div></details>
   </article>
 
   <article class="q">
     <div class="q-head"><div class="q-num">6</div><div class="q-body">
-      <h3>운영 장소를 쓰시오.</h3>
-      <p class="hint">캠퍼스·온라인·외부 시설 등. 혼합이면 병행 환경을 적습니다.</p></div></div>
-    <div class="ans-wrap"><textarea class="ans" data-no="6" data-label="장소" id="a6" placeholder="여기에 작성하세요"></textarea></div>
+      <h3>수행 장소를 쓰시오.</h3>
+      <p class="hint">연구·개발 수행 장소와 실증 환경 등.</p></div></div>
+    <div class="ans-wrap"><textarea class="ans" data-no="6" data-label="수행 장소" id="a6" placeholder="여기에 작성하세요"></textarea></div>
     <details><summary><span class="chev">▶</span> 예시정답 보기</summary>
-      <div class="answer"><span class="label">예시정답</span><div class="a-text">차의과학대학교 캠퍼스 및 온라인 협업 환경(병행)</div></div></details>
+      <div class="answer"><span class="label">예시정답</span><div class="a-text">차의과학대학교 연구실(개발) 및 협력기업 현장(실증 환경)</div></div></details>
   </article>
 
   <article class="q">
     <div class="q-head"><div class="q-num">7</div><div class="q-body">
-      <h3>운영 일시(기간·시수)를 쓰시오.</h3>
-      <p class="hint">운영 시기와 총 시수/회차. (예: "○월 중, 총 ○시간")</p></div></div>
-    <div class="ans-wrap"><textarea class="ans" data-no="7" data-label="일시" id="a7" placeholder="여기에 작성하세요"></textarea></div>
+      <h3>수행 기간을 쓰시오.</h3>
+      <p class="hint">연구·개발 착수 ~ 종료 기간(총 개월). 단계별 일정이 있으면 함께 적습니다.</p></div></div>
+    <div class="ans-wrap"><textarea class="ans" data-no="7" data-label="수행 기간" id="a7" placeholder="여기에 작성하세요"></textarea></div>
     <details><summary><span class="chev">▶</span> 예시정답 보기</summary>
-      <div class="answer"><span class="label">예시정답</span><div class="a-text">2026년 여름학기(6월 하반) 중 운영, 총 10시간</div></div></details>
+      <div class="answer"><span class="label">예시정답</span><div class="a-text">2026년 6월 ~ 2026년 12월(총 7개월)</div></div></details>
   </article>
 
-  <div class="sec-title">Ⅱ. 추진 배경 · 운영 내용 · 기대효과</div>
+  <div class="sec-title">Ⅱ. 추진 배경 · 과업 내용 · 기대효과</div>
 
   <article class="q">
     <div class="q-head"><div class="q-num">8</div><div class="q-body">
       <h3>추진 배경 및 필요성을 서술하시오.</h3>
-      <p class="hint">"왜 지금 이 프로그램이 필요한가" — 환경 변화 → 문제·공백 → 그래서 추진. 중간 문장은 마침표(.), 맨 끝 문장만 마침표 없이 '~함'.</p></div></div>
+      <p class="hint">환경·기술 동향 → 문제·기술 공백 → 그래서 개발이 필요. 중간 문장은 마침표(.), 맨 끝 문장만 마침표 없이 '~함'.</p></div></div>
     <div class="ans-wrap"><textarea class="ans" data-no="8" data-label="추진 배경 및 필요성" id="a8" placeholder="여기에 작성하세요" style="min-height:120px"></textarea></div>
     <details><summary><span class="chev">▶</span> 예시정답 보기</summary>
-      <div class="answer"><span class="label">예시정답</span><div class="a-text">생성형 AI의 급속한 확산으로 대학 행정·교육지원 현장에서도 AI 활용 역량이 요구되고 있음. 특히 반복적 행정 처리와 교육지원 업무를 수행하는 학사조교의 경우 생성형 AI를 통한 업무 효율화 잠재력이 크나, 체계적인 활용 교육 기회는 부족한 실정임. 이에 학사조교를 대상으로 생성형 AI 실무 활용 역량을 체계적으로 양성하여 업무 생산성을 높이고, 대학 전반의 디지털 전환을 견인하고자 함</div></div></details>
+      <div class="answer"><span class="label">예시정답</span><div class="a-text">중소기업은 R&D 기획·문서화 역량과 전문인력이 부족하여 국가 R&D 사업 참여에 어려움을 겪고 있음. 생성형 AI를 활용하면 과제 발굴·기획·제안서 작성을 효율적으로 지원할 수 있으나, 이를 중소기업 환경에 맞게 구현한 전용 서비스 기술은 부재한 실정임. 이에 생성형 AI 기반 R&D 지원 서비스의 핵심 기술을 개발하고 실증하여 지역 중소기업의 R&D 경쟁력을 제고하고자 함</div></div></details>
   </article>
 
   <article class="q">
     <div class="q-head"><div class="q-num">9</div><div class="q-body">
-      <h3>운영 내용(활동계획)과 운영부서를 쓰시오.</h3>
-      <p class="hint">무엇을·어떻게 진행하는지 구체적 활동, 그리고 담당 운영부서.</p></div></div>
-    <div class="ans-wrap"><textarea class="ans" data-no="9" data-label="운영 내용(활동계획·운영부서)" id="a9" placeholder="활동계획 / 운영부서를 작성하세요" style="min-height:110px"></textarea></div>
+      <h3>과업·연구 내용(추진 체계)과 주관부서를 쓰시오.</h3>
+      <p class="hint">개발 단계(과업)를 순서대로 + 단계별 산출물, 그리고 주관(수행)부서.</p></div></div>
+    <div class="ans-wrap"><textarea class="ans" data-no="9" data-label="과업·연구 내용(추진체계·주관부서)" id="a9" placeholder="과업내용 / 주관부서를 작성하세요" style="min-height:130px"></textarea></div>
     <details><summary><span class="chev">▶</span> 예시정답 보기</summary>
-      <div class="answer"><span class="label">예시정답 — 활동계획</span><div class="a-text">생성형 AI 기초 이해·프롬프트 엔지니어링·현업 실무 적용을 중심으로 한 10시간 교육과정을 대면·비대면 혼합으로 운영함. Claude Pro 계정을 활용하여 문서 작성, 데이터 정리, 업무 자동화 등 실무 중심 실습을 병행하고, 교육 후 현업 적용 사례를 공유함</div>
-      <p style="margin:12px 0 0"><span class="label">예시정답 — 운영부서 / 주최</span></p>
-      <div class="a-text">운영부서: 차의과학대학교 RISE 사업단 AI디지털혁신국
-주최: 차의과학대학교 RISE 사업단</div></div></details>
+      <div class="answer"><span class="label">예시정답 — 과업·연구 내용</span><div class="a-text">① 요구사항 분석 및 서비스 설계
+② 데이터 수집·전처리 및 지식베이스 구축
+③ 생성형 AI 기반 R&D 기획·문서 지원 모듈 개발
+④ 프로토타입 구현 및 시스템 통합
+⑤ 협력기업 대상 실증·검증 및 고도화
+— 단계별 산출물(요구사항정의서·설계서·프로토타입·실증보고서)을 도출함</div>
+      <p style="margin:12px 0 0"><span class="label">예시정답 — 주관부서</span></p>
+      <div class="a-text">주관부서: 차의과학대학교 RISE 사업단(연구책임자 소속 연구팀)</div></div></details>
   </article>
 
   <article class="q">
     <div class="q-head"><div class="q-num">10</div><div class="q-body">
       <h3>기대효과 및 예상 성과를 서술하시오.</h3>
-      <p class="hint">참여자에게 생기는 변화 + 확산·파급효과. 가능하면 정량 지표(인원·산출물)를 포함.</p></div></div>
-    <div class="ans-wrap"><textarea class="ans" data-no="10" data-label="기대효과 및 예상 성과" id="a10" placeholder="여기에 작성하세요" style="min-height:110px"></textarea></div>
+      <p class="hint">기술적 성과(시제품·특허·논문) + 경제·사회적 파급효과(사업화·기술이전). 가능하면 정량 지표를 포함.</p></div></div>
+    <div class="ans-wrap"><textarea class="ans" data-no="10" data-label="기대효과 및 예상 성과" id="a10" placeholder="여기에 작성하세요" style="min-height:120px"></textarea></div>
     <details><summary><span class="chev">▶</span> 예시정답 보기</summary>
-      <div class="answer"><span class="label">예시정답</span><div class="a-text">학사조교 20명의 생성형 AI 실무 활용 역량이 강화되어 행정·교육지원 업무의 효율성이 제고될 것으로 기대됨. 교육을 통해 축적된 AI 활용 노하우가 교내로 확산되어 대학 전반의 디지털 전환과 AI 리터러시 향상에 기여할 것으로 예상됨</div></div></details>
+      <div class="answer"><span class="label">예시정답</span><div class="a-text">생성형 AI 기반 R&D 지원 서비스의 핵심 기술과 프로토타입이 확보되어 중소기업의 R&D 기획·참여 역량이 제고될 것으로 기대됨. 실증 성과를 토대로 특허 출원 및 학술 논문 게재가 가능하며, 후속 사업화·기술이전과 지역 산업 확산으로 이어질 것으로 예상됨</div></div></details>
   </article>
 
-  <div class="sec-title">Ⅲ. 예산 집행 계획 · 첨부</div>
+  <div class="sec-title">Ⅲ. 예산(연구개발비) · 첨부</div>
 
   <article class="q">
     <div class="q-head"><div class="q-num">11</div><div class="q-body">
-      <h3>예산 집행 계획을 작성하시오.</h3>
-      <p class="hint">한 줄에 하나씩 <b>보조비목/보조세목 · 산출 근거(단가×갯수) · 금액</b> 형태로. 마지막에 합계도 기입. (아래 예시정답의 표 형식을 참고)</p></div></div>
-    <div class="ans-wrap"><textarea class="ans" data-no="11" data-label="예산 집행 계획" id="a11" placeholder="예) 인건비/기타인건비 | 강사 원고료(10시간 일괄) | 3,000,000&#10;운영비/SW구독료 | Claude Pro 3만원×20명×3개월 | 1,800,000&#10;… 합계: 0원" style="min-height:140px"></textarea></div>
+      <h3>예산(연구개발비) 집행 계획을 작성하시오.</h3>
+      <p class="hint">한 줄에 하나씩 <b>비목/세목 · 산출 근거(단가×수량) · 금액</b> 형태로. 마지막에 합계도 기입. (인건비·연구개발비·SW사용료·외부용역비·회의/출장비 등)</p></div></div>
+    <div class="ans-wrap"><textarea class="ans" data-no="11" data-label="예산(연구개발비) 집행 계획" id="a11" placeholder="예) 인건비/연구원인건비 | 연구원 2명 × 250만원 × 6개월 | 30,000,000&#10;운영비/SW사용료 | 생성형 AI API·클라우드 | 6,000,000&#10;… 합계: 0원" style="min-height:150px"></textarea></div>
     <details><summary><span class="chev">▶</span> 예시정답 보기</summary>
       <div class="answer"><span class="label">예시정답</span>
       <table class="bud">
-        <thead><tr><th>항목</th><th>보조비목/보조세목</th><th>세부 내용 및 산출 근거</th><th>금액(원)</th></tr></thead>
+        <thead><tr><th>비목</th><th>세목</th><th>산출 근거</th><th>금액(원)</th></tr></thead>
         <tbody>
-          <tr><td rowspan="4">성과 활용·확산 지원비<br>(AX 교육)</td><td>인건비/기타인건비</td><td>강사 원고료(내부교원, 10시간 강의 일괄)</td><td class="num">3,000,000</td></tr>
-          <tr><td>장학금</td><td>보조강사 장학금</td><td class="num">3,000,000</td></tr>
-          <tr><td>운영비/SW구독료</td><td>Claude Pro 30,000원 × 20명 × 3개월</td><td class="num">1,800,000</td></tr>
-          <tr><td>운영비/일반수용비</td><td>도서인쇄비</td><td class="num">500,000</td></tr>
-          <tr class="sum"><td colspan="3">합계</td><td class="num">8,300,000</td></tr>
+          <tr><td>인건비</td><td>연구원 인건비</td><td>연구책임자·연구원 (단가 × 인원 × 개월)</td><td class="num">30,000,000</td></tr>
+          <tr><td>연구개발비</td><td>재료·데이터 구축비</td><td>실증 데이터 수집·가공, 실험 재료</td><td class="num">5,000,000</td></tr>
+          <tr><td>운영비</td><td>SW사용료(클라우드·API)</td><td>생성형 AI API·클라우드 사용료 (월정액 × 개월)</td><td class="num">6,000,000</td></tr>
+          <tr><td>외부용역비</td><td>전문영역 위탁개발</td><td>UI/인프라 등 일부 위탁</td><td class="num">8,000,000</td></tr>
+          <tr><td>운영비</td><td>회의·출장비</td><td>실증 협의·현장 방문</td><td class="num">1,000,000</td></tr>
+          <tr class="sum"><td colspan="3">합계</td><td class="num">50,000,000</td></tr>
         </tbody></table></div></details>
   </article>
 
   <article class="q">
     <div class="q-head"><div class="q-num">12</div><div class="q-body">
       <h3>첨부 자료를 쓰시오. (필요 시)</h3>
-      <p class="hint">예산을 뒷받침하는 증빙·자료. (견적서·비교견적서·강연자 이력서·인쇄물 시안 등)</p></div></div>
+      <p class="hint">과제를 뒷받침하는 자료·증빙. (과업내용서·연구계획서·연구진 이력·장비/위탁 견적서 등)</p></div></div>
     <div class="ans-wrap"><textarea class="ans" data-no="12" data-label="첨부 자료" id="a12" placeholder="여기에 작성하세요"></textarea></div>
     <details><summary><span class="chev">▶</span> 예시정답 보기</summary>
-      <div class="answer"><span class="label">예시정답</span><div class="a-text">견적서, 비교견적서, 강연자(강사) 이력서, 인쇄물 시안 (해당 항목에 한해 별첨)</div></div></details>
+      <div class="answer"><span class="label">예시정답</span><div class="a-text">과업내용서, 연구계획서(제안서), 연구진 이력서, 위탁·장비 견적서, 실증 협약(MOU) 등 (해당 항목에 한해 별첨)</div></div></details>
   </article>
 
   <section class="tips">
     <h2>✍️ 작성 팁 &amp; 주의사항</h2>
     <ul>
       <li><b>명사형 종결어미 마침표</b>: 한 문단에서 중간 문장은 마침표(.)를 찍고, <b>맨 마지막 문장만</b> 마침표 없이 '~함/~음/~됨'으로 끝냅니다.</li>
-      <li><b>개인 실명 비기재</b>: 대상 학생·참여자 명단은 계획서에 넣지 않고 "○○ ○명"으로만 표기합니다.</li>
-      <li><b>예산 산출 근거</b>는 반드시 <b>단가 × 갯수(= 금액)</b> 형태로 명확히 적고, 합계가 일치하는지 확인합니다.</li>
-      <li><b>보조비목/보조세목</b>은 사업비 지침의 비목 체계에 맞춰 기입합니다.</li>
-      <li>작성 후 <b>「엑셀로 저장」</b>한 파일을 단위과제 담당자 이메일로 제출합니다.</li>
+      <li><b>과업·산출물 중심 서술</b>: 연구·기술개발은 단계별 과업과 산출물(설계서·시제품·실증보고서 등)이 드러나게 적습니다.</li>
+      <li><b>예산 산출 근거</b>는 반드시 <b>단가 × 수량(= 금액)</b> 형태로 명확히 적고, 합계가 일치하는지 확인합니다.</li>
+      <li><b>비목/세목</b>은 사업비 지침의 비목 체계(인건비·연구개발비·운영비·외부용역비 등)에 맞춰 기입합니다.</li>
+      <li>개인 실명·민감정보는 계획서에 직접 기재하지 않습니다.</li>
+      <li>작성 후 <b>「엑셀로 저장」</b>한 파일을 담당자 이메일로 제출합니다.</li>
     </ul>
   </section>
 </main>
 
 <footer>
   차의과학대학교 RISE 사업단 · 프로그램 시행계획(안) 작성 가이드<br>
-  예시는 이해를 돕기 위한 가상의 작성 사례입니다.
+  예시는 이해를 돕기 위한 가상의 연구용역·기술개발 작성 사례입니다.
 </footer>
 
 <div class="toast" id="toast"></div>
@@ -268,30 +271,24 @@
   function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(function(){t.classList.remove('show')},1900); }
   document.addEventListener('input', function(e){ if(e.target.matches('textarea.ans, input.meta')) save(); });
   window.addEventListener('load', load);
-
   function resetAll(){
     if(!confirm('작성한 내용을 모두 지울까요? (되돌릴 수 없습니다)')) return;
-    localStorage.removeItem(KEY);
-    fields().forEach(function(e){ e.value=''; });
-    toast('초기화되었습니다');
+    localStorage.removeItem(KEY); fields().forEach(function(e){ e.value=''; }); toast('초기화되었습니다');
   }
-
   function saveXlsx(){
     var prog = (document.getElementById('m-prog').value||'').trim();
     var author = (document.getElementById('m-author').value||'').trim();
     var aoa = [
       ['프로그램 시행계획(안) 작성 내용'],
-      ['프로그램명', prog],
+      ['과제(프로그램)명', prog],
       ['작성자(부서/성명)', author],
       ['저장일시', new Date().toLocaleString('ko-KR')],
       [],
       ['번호','작성 항목','내용']
     ];
-    document.querySelectorAll('textarea.ans').forEach(function(t){
-      aoa.push([Number(t.dataset.no), t.dataset.label, t.value]);
-    });
+    document.querySelectorAll('textarea.ans').forEach(function(t){ aoa.push([Number(t.dataset.no), t.dataset.label, t.value]); });
     var ws = XLSX.utils.aoa_to_sheet(aoa);
-    ws['!cols'] = [{wch:6},{wch:26},{wch:90}];
+    ws['!cols'] = [{wch:6},{wch:28},{wch:90}];
     var wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, '시행계획');
     var fname = (prog ? prog.replace(/[\\/:*?"<>|]/g,'_') : '시행계획') + '_작성.xlsx';
